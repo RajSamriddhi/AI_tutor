@@ -3,7 +3,8 @@
 import re
 
 SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
-HEAD = re.compile(r"^(\d{1,2}\.\d(?:\.\d)?)\s+([A-Za-z].{2,80})$")
+# Require real chapter section headings (e.g. "11.1 Production of Sound"), not numeric text like "1.5 km?"
+HEAD = re.compile(r"^(\d{1,2}\.\d(?:\.\d)?)\s+([A-Z][A-Za-z0-9 ,:\-]{2,80})$")
 
 
 def _words(s: str) -> int:
