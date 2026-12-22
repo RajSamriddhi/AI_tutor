@@ -522,59 +522,124 @@
     }
 
     .hero {
+      position: relative;
       margin: auto;
-      max-width: 560px;
+      width: 100%;
+      max-width: 680px;
       text-align: center;
-      padding: 32px 28px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      padding: 44px 36px 38px;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(99, 102, 241, 0.08), rgba(17, 25, 45, 0.86) 42%),
+        var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.45),
+        0 0 80px rgba(99, 102, 241, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-2);
-      margin-bottom: 12px;
+    html[data-theme="light"] .hero {
+      background:
+        linear-gradient(180deg, rgba(79, 70, 229, 0.06), rgba(255, 255, 255, 0.96) 45%),
+        var(--bg-card);
+      box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.08),
+        0 0 0 1px rgba(79, 70, 229, 0.06);
+    }
+
+    .hero-orb {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 26px;
+      box-shadow:
+        0 12px 30px rgba(99, 102, 241, 0.42),
+        0 0 0 8px rgba(99, 102, 241, 0.1);
     }
 
     .hero h2 {
-      margin: 0 0 10px;
-      font-size: 22px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 780;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--text) 30%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[data-theme="light"] .hero h2 {
+      background: linear-gradient(135deg, #0f172a 30%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .hero p {
-      margin: 0 0 18px;
-      font-size: 13.5px;
+      margin: 0 0 28px;
+      font-size: 14px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 14px;
       text-align: left;
     }
 
     .hero-feat {
-      padding: 10px;
-      border-radius: 12px;
+      padding: 16px;
+      border-radius: 16px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .hero-feat strong { display: block; margin-bottom: 3px; color: var(--text); }
+    .hero-feat:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-feat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      margin-bottom: 10px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .hero-feat-icon.cyan {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.28);
+    }
+
+    .hero-feat-icon.emerald {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .hero-feat strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
     .hero-feat span { color: var(--muted); }
 
     /* Message Bubbles */
@@ -1021,19 +1086,24 @@
 
       <div id="log" class="log">
         <div class="hero" id="empty-state">
+          <div class="hero-orb" aria-hidden="true">✦</div>
           <h2>Ask Anything From Your Chapter</h2>
+          <p>Upload a PDF on the left to start chatting with your AI tutor.</p>
           <div class="hero-grid">
             <div class="hero-feat">
+              <div class="hero-feat-icon emerald">🛡️</div>
               <strong>Strict Grounding</strong>
-              <span>Similarity gate refuses out-of-scope &amp; injection queries.</span>
+              <span>Refuses out-of-scope &amp; prompt-injection queries.</span>
             </div>
             <div class="hero-feat">
+              <div class="hero-feat-icon cyan">🖼️</div>
               <strong>Auto Diagrams</strong>
-              <span>Blends query + answer embeddings to pick 1 visual or none.</span>
+              <span>Attaches the best matching visual when confident.</span>
             </div>
             <div class="hero-feat">
+              <div class="hero-feat-icon">📑</div>
               <strong>Page Citations</strong>
-              <span>Every answer shows retrieved sections and cosine scores.</span>
+              <span>Shows exact sections, pages &amp; similarity scores.</span>
             </div>
           </div>
         </div>
