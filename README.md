@@ -2,6 +2,8 @@
 
 A local-first **AI Tutor** web application built with **FastAPI**, **PyMuPDF**, **NumPy**, and **Ollama** (`llama3.2:3b` + `nomic-embed-text`). Students upload a chapter PDF, ask questions in a clean chat UI, and receive grounded explanations with page/section citations and at most one relevant chapter diagram shown inline.
 
+> **Demo Video:** [AI_tutor_trial_video.mov](https://drive.google.com/file/d/1yB5_Fn0zjlNsr-2ZrxuLjNz3gLs6I-bM/view?usp=drivesdk)
+
 ---
 
 ## 1. Overview & Run Steps
